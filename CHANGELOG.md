@@ -27,6 +27,7 @@ See LICENSE in the root of the software repository for the full text of the Lice
 
 ### Fixed
 
+- 先按 rank 归一化现有负轴索引，再确认每个轴恰好出现一次；非法、重复或越界轴统一抛 ValueError，增加 CPU 回归测试并说明规则。
 - 修正 L1 到 L0A/L0B 带宽效率曲线中丢失小数点的测量值。
 
 ### Security

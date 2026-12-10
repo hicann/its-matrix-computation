@@ -101,7 +101,12 @@ class Transpose(Operator):
         self.output_shape = None
 
     def __call__(self, input: Tensor, permute: List[int]) -> Tensor:
-        assert len(input.shape) == len(permute)
+        rank = len(input.shape)
+        if len(permute) != rank or any(axis < -rank or axis >= rank for axis in permute):
+            raise ValueError("permute must contain each input axis exactly once")
+        permute = [axis % rank for axis in permute]
+        if sorted(permute) != list(range(rank)):
+            raise ValueError("permute must contain each input axis exactly once")
         self.input_shape = input.shape
         self.permute = permute
 
